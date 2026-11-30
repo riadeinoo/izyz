@@ -1,0 +1,79 @@
+/* Mobile first : une colonne par défaut, trois à partir de 640px. */
+:root {
+  --green: #2f6f4e;
+  --green-light: #e8f3ec;
+  --text: #1d2a24;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: #fafcfb;
+}
+
+.site-header {
+  padding: 1.5rem 1rem;
+  background: var(--green);
+  color: #fff;
+}
+
+.site-header h1,
+.site-header p {
+  margin: 0;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.status {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--green-light);
+}
+
+.status--error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.kpis {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid #d5e4db;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.kpi__label {
+  font-size: 0.9rem;
+  color: #55655d;
+}
+
+.kpi__value {
+  font-size: 1.75rem;
+  color: var(--green);
+}
+
+@media (min-width: 640px) {
+  .kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

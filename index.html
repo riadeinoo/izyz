@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>FloraDesk</h1>
+      <p>Gestion d'inventaire de la pépinière</p>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status" hidden></p>
+
+      <section aria-labelledby="kpi-title">
+        <h2 id="kpi-title">Tableau de bord</h2>
+        <ul class="kpis" aria-live="polite">
+          <li class="kpi">
+            <span class="kpi__label">Références en stock</span>
+            <strong id="kpi-references" class="kpi__value">–</strong>
+          </li>
+          <li class="kpi">
+            <span class="kpi__label">Unités en stock</span>
+            <strong id="kpi-quantity" class="kpi__value">–</strong>
+          </li>
+          <li class="kpi">
+            <span class="kpi__label">Valeur de l'inventaire</span>
+            <strong id="kpi-value" class="kpi__value">–</strong>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
