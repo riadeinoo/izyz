@@ -10,7 +10,7 @@ export function totalValue(plants) {
   return plants.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
 }
 
-export function computeKpis(plants) {
+export function calcs(plants) {
   return {
     references: countReferences(plants),
     quantity: totalQuantity(plants),
