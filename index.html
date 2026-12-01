@@ -13,10 +13,13 @@
     </header>
 
     <main>
+      <!-- role="status" : les lecteurs d'écran annoncent le chargement / l'erreur -->
       <p id="status" class="status" role="status" hidden></p>
 
+      <!-- ============ 1. TABLEAU DE BORD (KPIs) ============ -->
       <section aria-labelledby="kpi-title">
         <h2 id="kpi-title">Tableau de bord</h2>
+        <!-- aria-live : les valeurs sont annoncées quand elles changent -->
         <ul class="kpis" aria-live="polite">
           <li class="kpi">
             <span class="kpi__label">Références en stock</span>
@@ -32,7 +35,212 @@
           </li>
         </ul>
       </section>
+
+      <!-- ============ 2. WIDGET MÉTÉO ============ -->
+      <section aria-labelledby="weather-title" class="weather">
+        <h2 id="weather-title">Météo de la pépinière</h2>
+
+        <!-- Saisie libre OU choix dans la liste : <input> + <datalist> -->
+        <form id="weather-form" class="weather__form">
+          <label for="city-input">Ville</label>
+          <input
+            id="city-input"
+            name="city"
+            type="text"
+            list="city-list"
+            placeholder="Ex. Casablanca"
+            autocomplete="off"
+            required
+          />
+          <datalist id="city-list">
+            <option value="Rabat"></option>
+            <option value="Youssoufia"></option>
+            <option value="Nador"></option>
+            <option value="Safi"></option>
+            <option value="Casablanca"></option>
+            <option value="Agadir"></option>
+            <option value="Marrakech"></option>
+            <option value="Meknès"></option>
+          </datalist>
+          <button type="submit">Afficher la météo</button>
+        </form>
+
+        <!-- États de l'interface : chargement et erreur (cachés par défaut) -->
+        <p id="weather-loader" class="status" role="status" hidden>
+          Chargement de la météo…
+        </p>
+        <p id="weather-error" class="status status--error" role="alert" hidden></p>
+
+        <!-- Résultat, affiché une fois les données reçues -->
+        <div id="weather-result" class="weather__result" aria-live="polite" hidden>
+          <h3 id="weather-city"></h3>
+          <dl class="weather__data">
+            <div>
+              <dt>Température</dt>
+              <dd id="weather-temp"></dd>
+            </div>
+            <div>
+              <dt>Vent</dt>
+              <dd id="weather-wind"></dd>
+            </div>
+            <div>
+              <dt>Précipitations</dt>
+              <dd id="weather-rain"></dd>
+            </div>
+          </dl>
+          <p id="weather-advice" class="weather__advice"></p>
+        </div>
+      </section>
+
+      <!-- ============ 3. INVENTAIRE ============ -->
+      <section aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Inventaire</h2>
+
+        <!-- Barre d'outils : recherche, filtre, tri, ajout -->
+        <div class="toolbar">
+          <div class="field">
+            <label for="search-input">Rechercher</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Nom commun ou scientifique"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="category-filter">Catégorie</label>
+            <select id="category-filter">
+              <option value="">Toutes</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sort-select">Trier par</label>
+            <select id="sort-select">
+              <option value="name-asc">Nom (A-Z)</option>
+              <option value="name-desc">Nom (Z-A)</option>
+              <option value="price-asc">Prix (croissant)</option>
+              <option value="price-desc">Prix (décroissant)</option>
+              <option value="quantity-asc">Quantité (croissante)</option>
+              <option value="quantity-desc">Quantité (décroissante)</option>
+            </select>
+          </div>
+
+          <button type="button" id="add-plant-btn">Ajouter une plante</button>
+        </div>
+
+        <!-- Empty state : visible si l'inventaire est vide ou si aucun résultat -->
+        <p id="empty-state" class="empty-state" hidden>
+          Aucune plante à afficher.
+        </p>
+
+        <!-- Grille de cartes : remplie par le JS à partir du <template> ci-dessous -->
+        <ul id="plant-grid" class="plant-grid"></ul>
+      </section>
     </main>
+
+    <!-- ============ TEMPLATE D'UNE CARTE ============
+         Invisible tant qu'on ne le clone pas. Le JS fait :
+         template.content.cloneNode(true), remplit les champs, puis l'ajoute à #plant-grid. -->
+    <template id="plant-card-template">
+      <li class="plant-card">
+        <img class="plant-card__image" src="" alt="" loading="lazy" />
+        <div class="plant-card__body">
+          <h3 class="plant-card__name"></h3>
+          <p class="plant-card__scientific"></p>
+          <p class="plant-card__category"></p>
+          <p class="plant-card__exposure"></p>
+          <p class="plant-card__quantity"></p>
+          <p class="plant-card__price"></p>
+          <!-- Badge visible seulement si quantité <= 5 (attribut hidden retiré par le JS) -->
+          <span class="badge badge--critical" hidden>Stock critique</span>
+        </div>
+        <div class="plant-card__actions">
+          <button type="button" class="btn-edit">Modifier</button>
+          <button type="button" class="btn-delete">Supprimer</button>
+        </div>
+      </li>
+    </template>
+
+    <!-- ============ FORMULAIRE AJOUT / MODIFICATION ============
+         <dialog> = modale native : gère le focus et la touche Échap.
+         Ouverte avec dialog.showModal(), fermée avec dialog.close().
+         novalidate : la validation est faite par nos Regex en JS, pas par le navigateur. -->
+    <dialog id="plant-dialog" aria-labelledby="form-title">
+      <form id="plant-form" novalidate>
+        <h2 id="form-title">Ajouter une plante</h2>
+
+        <!-- Vide à l'ajout, rempli avec l'id de la plante à la modification -->
+        <input type="hidden" id="plant-id" name="id" />
+
+        <div class="field">
+          <label for="plant-name">Nom</label>
+          <input id="plant-name" name="name" type="text" required aria-describedby="plant-name-error" />
+          <p id="plant-name-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="plant-scientific">Nom scientifique</label>
+          <input id="plant-scientific" name="scientificName" type="text" aria-describedby="plant-scientific-error" />
+          <p id="plant-scientific-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="plant-category">Catégorie</label>
+          <select id="plant-category" name="category" required aria-describedby="plant-category-error">
+            <option value="">Choisir…</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+          </select>
+          <p id="plant-category-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="plant-exposure">Exposition</label>
+          <select id="plant-exposure" name="exposure" required aria-describedby="plant-exposure-error">
+            <option value="">Choisir…</option>
+            <option value="Soleil">Soleil</option>
+            <option value="Mi-ombre">Mi-ombre</option>
+            <option value="Ombre">Ombre</option>
+            <option value="Lumière indirecte">Lumière indirecte</option>
+          </select>
+          <p id="plant-exposure-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- type="text" + inputmode : on laisse la Regex décider de ce qui est valide -->
+        <div class="field">
+          <label for="plant-quantity">Quantité</label>
+          <input id="plant-quantity" name="quantity" type="text" inputmode="numeric" required aria-describedby="plant-quantity-error" />
+          <p id="plant-quantity-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="plant-price">Prix unitaire (DH)</label>
+          <input id="plant-price" name="price" type="text" inputmode="decimal" required aria-describedby="plant-price-error" />
+          <p id="plant-price-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="plant-image">URL de l'image (optionnel)</label>
+          <input id="plant-image" name="image" type="text" inputmode="url" aria-describedby="plant-image-error" />
+          <p id="plant-image-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancel-btn">Annuler</button>
+          <button type="submit">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- type="module" : active import/export entre fichiers JS -->
     <script type="module" src="main.js"></script>
   </body>
 </html>

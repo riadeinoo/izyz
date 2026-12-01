@@ -1,4 +1,5 @@
 import { calcs } from "./calculs.js";
+import { initInventory } from "./inventory.js";
 
 let plants = [];
 
@@ -39,6 +40,7 @@ async function init() {
     plants = await loadPlants();
     setStatus("");
     render();
+    initInventory(plants);
   } catch (error) {
     setStatus(`Erreur : ${error.message}`, true);
   }
