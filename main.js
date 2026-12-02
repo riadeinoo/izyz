@@ -61,7 +61,7 @@ const weatherWind = document.getElementById("weather-wind");
 const weatherRain = document.getElementById("weather-rain");
 const weatherAdvice = document.getElementById("weather-advice");
 
-function getNurseryAdvice({ temperature, wind, rain }) {
+function RainyDay({ temperature, wind, rain }) {
   if (rain > 2) {
     return "Pluie marquée : limitez l'arrosage manuel et protégez les jeunes semis.";
   }
@@ -92,7 +92,7 @@ async function handleWeatherSubmit(event) {
       weather.wind !== null ? `${weather.wind} ${weather.windUnit}` : "–";
     weatherRain.textContent =
       weather.rain !== null ? `${weather.rain} ${weather.rainUnit}` : "–";
-    weatherAdvice.textContent = getNurseryAdvice(weather);
+    weatherAdvice.textContent = RainyDay(weather);
 
     weatherResult.hidden = false;
   } catch (error) {

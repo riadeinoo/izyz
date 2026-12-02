@@ -1,31 +1,10 @@
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 
-// Fallback coordinates for quick/offline reliability on the datalist cities
-const CITY_COORDS = {
-  rabat: { name: "Rabat", latitude: 34.0209, longitude: -6.8416 },
-  youssoufia: { name: "Youssoufia", latitude: 32.2463, longitude: -8.5295 },
-  nador: { name: "Nador", latitude: 35.1681, longitude: -2.9335 },
-  safi: { name: "Safi", latitude: 32.2994, longitude: -9.2372 },
-  casablanca: { name: "Casablanca", latitude: 33.5731, longitude: -7.5898 },
-  agadir: { name: "Agadir", latitude: 30.4278, longitude: -9.5981 },
-  marrakech: { name: "Marrakech", latitude: 31.6295, longitude: -7.9811 },
-  meknès: { name: "Meknès", latitude: 33.8935, longitude: -5.5473 },
-  meknes: { name: "Meknès", latitude: 33.8935, longitude: -5.5473 },
-};
-
-/**
- * Resolves a city name into { name, latitude, longitude }.
- */
 export async function resolveCityCoordinates(cityInput) {
   const cleaned = cityInput.trim();
   if (!cleaned) {
     throw new Error("Veuillez saisir le nom d'une ville.");
-  }
-
-  const key = cleaned.toLowerCase();
-  if (CITY_COORDS[key]) {
-    return CITY_COORDS[key];
   }
 
   const geoParams = new URLSearchParams({
@@ -53,9 +32,6 @@ export async function resolveCityCoordinates(cityInput) {
   };
 }
 
-/**
- * Fetches current temperature, wind speed, and precipitation for a city.
- */
 export async function getCityWeather(cityInput) {
   const location = await resolveCityCoordinates(cityInput);
 
