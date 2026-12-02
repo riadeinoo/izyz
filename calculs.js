@@ -1,4 +1,4 @@
-export function countReferences(plants) {
+export function countStocky(plants) {
   return plants.filter((plant) => plant.quantity > 0).length;
 }
 
@@ -12,7 +12,7 @@ export function totalValue(plants) {
 
 export function calcs(plants) {
   return {
-    references: countReferences(plants),
+    references: countStocky(plants),
     quantity: totalQuantity(plants),
     value: totalValue(plants),
   };
