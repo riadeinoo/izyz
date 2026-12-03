@@ -1,7 +1,7 @@
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 
-export async function resolveCityCoordinates(cityInput) {
+export async function cityFinderr(cityInput) {
   const cleaned = cityInput.trim();
   if (!cleaned) {
     throw new Error("Veuillez saisir le nom d'une ville.");
@@ -33,7 +33,7 @@ export async function resolveCityCoordinates(cityInput) {
 }
 
 export async function getCityWeather(cityInput) {
-  const location = await resolveCityCoordinates(cityInput);
+  const location = await cityFinderr(cityInput);
 
   const params = new URLSearchParams({
     latitude: String(location.latitude),
