@@ -1,29 +1,28 @@
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 
-export async function cityFinderr(cityInput) {
-  const cleaned = cityInput.trim();
-  if (!cleaned) {
-    throw new Error("Veuillez saisir le nom d'une ville.");
+async function fetchJson(url, errorMessage) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${errorMessage} (${response.status})`);
   }
+  return response.json();
+}
 
-  const geoParams = new URLSearchParams({
-    name: cleaned,
+async function findCity(city) {
+  const name = city.trim();
+  if (!name) throw new Error("Veuillez saisir le nom d'une ville.");
+
+  const params = new URLSearchParams({
+    name,
     count: "1",
     language: "fr",
     format: "json",
   });
 
-  const response = await fetch(`${GEOCODING_URL}?${geoParams.toString()}`);
-  if (!response.ok) {
-    throw new Error(`Erreur de géocodage (${response.status})`);
-  }
-
-  const data = await response.json();
+  const data = await fetchJson(`${GEOCODING_URL}?${params}`, "Erreur de géocodage");
   const match = data.results?.[0];
-  if (!match) {
-    throw new Error(`Ville introuvable : "${cleaned}".`);
-  }
+  if (!match) throw new Error(`Ville introuvable : "${name}".`);
 
   return {
     name: match.name,
@@ -33,21 +32,16 @@ export async function cityFinderr(cityInput) {
 }
 
 export async function getCityWeather(cityInput) {
-  const location = await cityFinderr(cityInput);
+  const location = await findCity(cityInput);
 
   const params = new URLSearchParams({
     latitude: String(location.latitude),
     longitude: String(location.longitude),
-    current: ["temperature_2m", "wind_speed_10m", "precipitation"].join(","),
+    current: "temperature_2m,wind_speed_10m,precipitation",
     timezone: "auto",
   });
 
-  const response = await fetch(`${FORECAST_URL}?${params.toString()}`);
-  if (!response.ok) {
-    throw new Error(`Erreur météo (${response.status})`);
-  }
-
-  const data = await response.json();
+  const data = await fetchJson(`${FORECAST_URL}?${params}`, "Erreur météo");
   const current = data.current ?? {};
   const units = data.current_units ?? {};
 

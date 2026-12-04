@@ -1,19 +1,11 @@
-export function countStocky(plants) {
-  return plants.filter((plant) => plant.quantity > 0).length;
-}
-
-export function totalQuantity(plants) {
-  return plants.reduce((sum, plant) => sum + plant.quantity, 0);
-}
-
-export function totalValue(plants) {
-  return plants.reduce((sum, plant) => sum + plant.quantity * plant.price, 0);
-}
-
 export function calcs(plants) {
-  return {
-    references: countStocky(plants),
-    quantity: totalQuantity(plants),
-    value: totalValue(plants),
-  };
+  return plants.reduce(
+    (totals, plant) => {
+      if (plant.quantity > 0) totals.references += 1;
+      totals.quantity += plant.quantity;
+      totals.value += plant.quantity * plant.price;
+      return totals;
+    },
+    { references: 0, quantity: 0, value: 0 },
+  );
 }
