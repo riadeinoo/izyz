@@ -144,9 +144,7 @@
       </section>
     </main>
 
-    <!-- ============ TEMPLATE D'UNE CARTE ============
-         Invisible tant qu'on ne le clone pas. Le JS fait :
-         template.content.cloneNode(true), remplit les champs, puis l'ajoute à #plant-grid. -->
+
     <template id="plant-card-template">
       <li class="plant-card">
         <img class="plant-card__image" src="" alt="" loading="lazy" />
@@ -157,7 +155,6 @@
           <p class="plant-card__exposure"></p>
           <p class="plant-card__quantity"></p>
           <p class="plant-card__price"></p>
-          <!-- Badge visible seulement si quantité <= 5 (attribut hidden retiré par le JS) -->
           <span class="badge badge--critical" hidden>Stock critique</span>
         </div>
         <div class="plant-card__actions">
@@ -167,10 +164,6 @@
       </li>
     </template>
 
-    <!-- ============ FORMULAIRE AJOUT / MODIFICATION ============
-         <dialog> = modale native : gère le focus et la touche Échap.
-         Ouverte avec dialog.showModal(), fermée avec dialog.close().
-         novalidate : la validation est faite par nos Regex en JS, pas par le navigateur. -->
     <dialog id="plant-dialog" aria-labelledby="form-title">
       <form id="plant-form" novalidate>
         <h2 id="form-title">Ajouter une plante</h2>

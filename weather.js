@@ -1,5 +1,4 @@
 import { getCityWeather } from "./api.js";
-
 function getAdvice({ temperature, wind, rain }) {
   if (rain > 2) {
     return "Pluie marquée : limitez l'arrosage manuel et protégez les jeunes semis.";

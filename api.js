@@ -15,11 +15,14 @@ async function findCity(city) {
 
   const params = new URLSearchParams({ name, count: 1, language: "fr" });
   const data = await fetchJson(GEOCODING_URL + "?" + params, "Erreur de géocodage");
-
   if (!data.results) throw new Error('Ville introuvable : "' + name + '".');
 
-  return data.results[0];
+  const searchh = data.results[0];
+  const country = searchh.country;
+
+  return { ...searchh, country };
 }
+
 
 export async function getCityWeather(cityInput) {
   const location = await findCity(cityInput);

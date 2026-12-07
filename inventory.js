@@ -15,7 +15,7 @@ function comparePlants(a, b, sortBy) {
   if (sortBy === "price-desc") return b.price - a.price;
   if (sortBy === "quantity-asc") return a.quantity - b.quantity;
   if (sortBy === "quantity-desc") return b.quantity - a.quantity;
-  return a.name.localeCompare(b.name, "fr"); // "name-asc" (default)
+  return a.name.localeCompare(b.name, "fr")
 }
 
 function createPlantCard(plant, template) {
@@ -24,8 +24,8 @@ function createPlantCard(plant, template) {
   card.querySelector(".plant-card").dataset.plantId = plant.id;
 
   const image = card.querySelector(".plant-card__image");
-  image.src = plant.image || "";
-  image.alt = plant.name;
+  image.src = plant.image || "https://via.placeholder.com/300x200?text=Pas+d'image";
+  image.alt = plant.name; 
 
   card.querySelector(".plant-card__name").textContent = plant.name;
   card.querySelector(".plant-card__scientific").textContent = plant.scientificName || "";
