@@ -1,12 +1,10 @@
+import { createPlantCard, initPlantCardActions } from "./plantcards.js";
+
 function normalize(text) {
   return text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-}
-
-function formatDh(amount) {
-  return amount.toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " DH";
 }
 
 function comparePlants(a, b, sortBy) {
@@ -16,26 +14,6 @@ function comparePlants(a, b, sortBy) {
   if (sortBy === "quantity-asc") return a.quantity - b.quantity;
   if (sortBy === "quantity-desc") return b.quantity - a.quantity;
   return a.name.localeCompare(b.name, "fr")
-}
-
-function createPlantCard(plant, template) {
-  const card = template.content.cloneNode(true);
-
-  card.querySelector(".plant-card").dataset.plantId = plant.id;
-
-  const image = card.querySelector(".plant-card__image");
-  image.src = plant.image || "https://via.placeholder.com/300x200?text=Pas+d'image";
-  image.alt = plant.name; 
-
-  card.querySelector(".plant-card__name").textContent = plant.name;
-  card.querySelector(".plant-card__scientific").textContent = plant.scientificName || "";
-  card.querySelector(".plant-card__category").textContent = plant.category;
-  card.querySelector(".plant-card__exposure").textContent = "Exposition : " + plant.exposition;
-  card.querySelector(".plant-card__quantity").textContent = "Quantité : " + plant.quantity;
-  card.querySelector(".plant-card__price").textContent = formatDh(plant.price);
-  card.querySelector(".badge--critical").hidden = plant.quantity > 5;
-
-  return card;
 }
 
 export function initInventory(plants, onChange) {
@@ -177,7 +155,7 @@ export function initInventory(plants, onChange) {
 
     dialog.close();
     render();
-    onChange();
+    onChange();""
   }
 
   function deletePlant(plant) {
@@ -214,15 +192,6 @@ export function initInventory(plants, onChange) {
   cancelButton.addEventListener("click", () => dialog.close());
   form.addEventListener("submit", savePlant);
 
-  grid.addEventListener("click", (event) => {
-    const card = event.target.closest(".plant-card");
-    if (!card) return;
-
-    const plant = plants.find((p) => p.id === card.dataset.plantId);
-    if (!plant) return;
-
-    if (event.target.closest(".btn-edit")) openEditDialog(plant);
-    if (event.target.closest(".btn-delete")) deletePlant(plant);
-  });
+  initPlantCardActions(grid, plants, openEditDialog, deletePlant);
   render();
 }
