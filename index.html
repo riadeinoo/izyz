@@ -11,15 +11,10 @@
       <h1>FloraDesk</h1>
       <p>Gestion d'inventaire de la pépinière</p>
     </header>
-
     <main>
-      <!-- role="status" : les lecteurs d'écran annoncent le chargement / l'erreur -->
       <p id="status" class="status" role="status" hidden></p>
-
-      <!-- ============ 1. TABLEAU DE BORD (KPIs) ============ -->
       <section aria-labelledby="kpi-title">
         <h2 id="kpi-title">Tableau de bord</h2>
-        <!-- aria-live : les valeurs sont annoncées quand elles changent -->
         <ul class="kpis" aria-live="polite">
           <li class="kpi">
             <span class="kpi__label">Références en stock</span>
@@ -35,12 +30,8 @@
           </li>
         </ul>
       </section>
-
-      <!-- ============ 2. WIDGET MÉTÉO ============ -->
       <section aria-labelledby="weather-title" class="weather">
         <h2 id="weather-title">Météo de la pépinière</h2>
-
-        <!-- Saisie libre OU choix dans la liste : <input> + <datalist> -->
         <form id="weather-form" class="weather__form">
           <label for="city-input">Ville</label>
           <input
@@ -64,14 +55,10 @@
           </datalist>
           <button type="submit">Afficher la météo</button>
         </form>
-
-        <!-- États de l'interface : chargement et erreur (cachés par défaut) -->
         <p id="weather-loader" class="status" role="status" hidden>
           Chargement de la météo…
         </p>
         <p id="weather-error" class="status status--error" role="alert" hidden></p>
-
-        <!-- Résultat, affiché une fois les données reçues -->
         <div id="weather-result" class="weather__result" aria-live="polite" hidden>
           <h3 id="weather-city"></h3>
           <dl class="weather__data">
@@ -91,12 +78,8 @@
           <p id="weather-advice" class="weather__advice"></p>
         </div>
       </section>
-
-      <!-- ============ 3. INVENTAIRE ============ -->
       <section aria-labelledby="inventory-title">
         <h2 id="inventory-title">Inventaire</h2>
-
-        <!-- Barre d'outils : recherche, filtre, tri, ajout -->
         <div class="toolbar">
           <div class="field">
             <label for="search-input">Rechercher</label>
@@ -133,13 +116,9 @@
 
           <button type="button" id="add-plant-btn">Ajouter une plante</button>
         </div>
-
-        <!-- Empty state : visible si l'inventaire est vide ou si aucun résultat -->
         <p id="empty-state" class="empty-state" hidden>
           Aucune plante à afficher.
         </p>
-
-        <!-- Grille de cartes : remplie par le JS à partir du <template> ci-dessous -->
         <ul id="plant-grid" class="plant-grid"></ul>
       </section>
     </main>
