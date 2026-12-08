@@ -168,7 +168,6 @@
       <form id="plant-form" novalidate>
         <h2 id="form-title">Ajouter une plante</h2>
 
-        <!-- Vide à l'ajout, rempli avec l'id de la plante à la modification -->
         <input type="hidden" id="plant-id" name="id" />
 
         <div class="field">
@@ -207,7 +206,7 @@
           <p id="plant-exposure-error" class="field-error" aria-live="polite"></p>
         </div>
 
-        <!-- type="text" + inputmode : on laisse la Regex décider de ce qui est valide -->
+
         <div class="field">
           <label for="plant-quantity">Quantité</label>
           <input id="plant-quantity" name="quantity" type="text" inputmode="numeric" required aria-describedby="plant-quantity-error" />
@@ -232,8 +231,6 @@
         </div>
       </form>
     </dialog>
-
-    <!-- type="module" : active import/export entre fichiers JS -->
     <script type="module" src="main.js"></script>
   </body>
 </html>

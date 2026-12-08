@@ -18,11 +18,8 @@ async function findCity(city) {
   if (!data.results) throw new Error('Ville introuvable : "' + name + '".');
 
   const searchh = data.results[0];
-  const country = searchh.country;
-
-  return { ...searchh, country };
+  return {...searchh}
 }
-
 
 export async function getCityWeather(cityInput) {
   const location = await findCity(cityInput);
@@ -36,6 +33,7 @@ export async function getCityWeather(cityInput) {
 
   return {
     city: location.name,
+    country: location.country,
     temperature: data.current.temperature_2m,
     wind: data.current.wind_speed_10m,
     rain: data.current.precipitation,

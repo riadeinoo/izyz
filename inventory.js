@@ -71,6 +71,7 @@ export function initInventory(plants, onChange) {
       setError("name", "Le nom doit contenir entre 2 et 50 caractères.");
       valid = false;
     }
+
     const scientificName = fields.scientificName.value.trim();
     if (scientificName !== "" && (scientificName.length < 2 || scientificName.length > 80)) {
       setError("scientificName", "Le nom scientifique doit contenir entre 2 et 80 caractères.");
@@ -110,6 +111,7 @@ export function initInventory(plants, onChange) {
 
     return valid;
   }
+  
   function openAddDialog() {
     form.reset();
     plantIdInput.value = "";

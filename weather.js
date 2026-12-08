@@ -32,7 +32,9 @@ async function handleWeatherSubmit(event) {
 
   try {
     const weather = await getCityWeather(cityInput.value);
-    document.querySelector("#weather-city").textContent = weather.city;
+    document.querySelector("#weather-city").textContent = weather.country
+  ? `${weather.city}, ${weather.country}`
+  : weather.city;
     document.querySelector("#weather-temp").textContent =
       displayValue(weather.temperature, weather.tempUnit);
     document.querySelector("#weather-wind").textContent =
