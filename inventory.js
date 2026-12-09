@@ -111,7 +111,7 @@ export function initInventory(plants, onChange) {
 
     return valid;
   }
-  
+
   function openAddDialog() {
     form.reset();
     plantIdInput.value = "";

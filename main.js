@@ -10,7 +10,6 @@ async function loadPlants() {
   if (!response.ok) {
     throw new Error(`Chargement impossible (HTTP ${response.status})`);
   }
-  
   const data = await response.json();
   return data.plants;
 }
