@@ -12,25 +12,21 @@ async function fetchJson(url, errorMessage) {
 async function findCity(city) {
   const name = city.trim();
   if (name === "") throw new Error("Veuillez saisir le nom d'une ville.");
-
   const params = new URLSearchParams({ name, count: 1, language: "fr" });
   const data = await fetchJson(GEOCODING_URL + "?" + params, "Erreur de géocodage");
   if (!data.results) throw new Error('Ville introuvable : "' + name + '".');
-
   const searchh = data.results[0];
   return {...searchh}
 }
 
 export async function getCityWeather(cityInput) {
   const location = await findCity(cityInput);
-
   const params = new URLSearchParams({
     latitude: location.latitude,
     longitude: location.longitude,
     current: "temperature_2m,wind_speed_10m,precipitation",
   });
   const data = await fetchJson(FORECAST_URL + "?" + params, "Erreur météo");
-
   return {
     city: location.name,
     country: location.country,
